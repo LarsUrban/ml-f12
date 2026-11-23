@@ -11,3 +11,7 @@ wheels/
 
 # Daten nicht versionieren
 data/
+
+# Local Claude Code configuration
+CLAUDE.local.md
+.claude/
