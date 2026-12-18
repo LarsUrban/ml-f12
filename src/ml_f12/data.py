@@ -32,7 +32,13 @@ META_COLUMNS = [
     "gamma",  # geminal exponent
 ]
 
-# Conventional MP2 correlation energy in the same basis
+# Conventional MP2 correlation energy in the same basis.
+# Stored without the spin prefactors (closed shell):
+#   direct   = sum_ijab (ia|jb)(ia|jb) / D_ijab
+#   exchange = sum_ijab (ia|jb)(ib|ja) / D_ijab
+# with D_ijab = e_i + e_j - e_a - e_b. The MP2 correlation energy is
+#   E_MP2 = 2 * e_mp2_direct - e_mp2_exchange   (not the plain sum!)
+# Checked with H2/cc-pVTZ-F12 and NH3/cc-pVDZ (2026-11-23).
 MP2_COLUMNS = [
     "e_mp2_direct",
     "e_mp2_exchange",

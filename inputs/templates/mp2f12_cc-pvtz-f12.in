@@ -1,0 +1,102 @@
+*start::geo
+0  1
+READ_XYZ @XYZ@
+*end
+
+*start::sys
+
+input_file_name         @NAME@
+TODO         	          Single-Point
+EXC          	          HF
+INIGUESS                ASCF
+SCFITER      	          100
+RESTRICTED   	          YES
+REORIENT                no
+ORTHOGONALIZATION       loewdin
+basis_linear_dependency_thresh 1e-5
+
+PC           	          pure    pure/cartesian?
+
+TOTAL_MEM               12600
+INC_DENSITY	            NONE
+
+CONVERGENCE_COM         1e-7
+INTEGRAL_THRESH         1e-13
+save_k_for_grad         true
+frozen_core             true
+
+exx_mode                senex
+senex_grid_type         gm4
+ri_j                    true
+aux_basis_j             cc-pvtz-jkfit
+senex_mixed_precision   true
+
+::::::::::::::::::::::::::::
+: MP2-F12 stuff
+::::::::::::::::::::::::::::
+
+ECORR                   ri-mp2-f12
+
+: specialized f12 basis sets are recommended
+
+Basis                                    cc-pvtz-f12                : tz and qz also available
+AUX_BASIS                                cc-pvtz-f12-mp2fit         : tz and qz also available 
+CABS_BASIS                               cc-pvtz-f12-optri-plus     : tz and qz also available
+
+
+F12_FROZEN_CORE                          true      default: true  , core electrons can lead to problems (the keyword FROZEN_CORE is not used for F12 calculations)
+F12_GAMMA                                1.0       default = 1.2  , exponential parameter of correlation factor
+
+:Screening algorithm settings :
+
+:    Available algorithms for integral screening: 
+:            integral partion bound    ipb        
+:            approx. ipb               aipb 
+:            QQR estimates             qqr 
+:            Schwarz estimates         schwarz 
+:            No screening              none
+
+F12_RI3C_SCREEN_ALG                      aipb      default: aipb, used for all operators not set individually
+F12_RI3C_SCREEN_ALG_G                    aipb      default: ---, individual control for coulomb operator g
+F12_RI3C_SCREEN_ALG_F                    aipb      default: ---, individual control for corr. fac. operator F
+F12_RI3C_SCREEN_ALG_FG                   aipb      default: ---, individual control for operator F*g
+F12_RI3C_SCREEN_ALG_FF                   aipb      default: ---, individual control for operator F*F
+                                                
+:Screening thresholds                           
+F12_ITHRESH                              1e-9      default: ---, value of INTEGRAL_THRESH is used if not set, values can be set for each operator individually (see below)
+F12_ITHRESH_G                            1e-13     default: ---, individual control for coulomb operator g
+F12_ITHRESH_F                            1e-9      default: ---, individual control for corr. fac. operator F
+F12_ITHRESH_FG                           1e-9      default: ---, individual control for operator F*g
+F12_ITHRESH_FF                           1e-9      default: ---, individual control for operator F*F
+
+: Numerical quadrature settings :
+F12_NQ                                   true
+F12_NQ_GRID_TYPE                         g2
+F12_NQ_THRESH                            0.0
+
+:Printing options       , INFO and MUTE also have effects
+MUTE                                     0         default:     0, print only final energy if != 0
+INFO         			        10001        default:     0, how much do you want to know? < 0 is same as mute != 0, 0-9 print basic info, 10-19 print a
+
+:These options are independent of increases in INFO, but will be overridden (they won't print) if MUTE!=0 or INFO<0
+F12_DETAILED_TIMINGS                     true      default: false , print timings of F12 Fock contruction and F12 Integral and Intermediate calculation
+F12_PRINT_INTEGRAL_COUNTS                true      default: false , print number of integrals screened at pre-, intermediate, and final screening levels
+F12_PRINT_OPPSPIN_SAMESPIN_ENERGIES      true      default: true  , print breakdown into opposite-spin and same-spin contributions to correlation energies
+F12_PRINT_SINGLET_TRIPLET_ENERGIES       true      default: true  , print breakdown into singlet and triplet contributions to correlation energies
+
+: CABS Singles mean field correction options
+
+CABS_SINGLES                             true      default: true,  calculate correction or not, no reason to be false, but possible
+CABS_SINGLES_MAX_NITER_PCG               1000      default: 1000,  iterations in preconditioned conjugate gradient optimization of cabs singles coeffs
+CABS_SINGLES_CONV_THRESH                 1e-13     default: 1e-13, convergence crit for cabs singles pcg
+
+:Partition estimate settings
+
+part_est_extent_thresh                   0.05      default: 0.05, percent of absolute charge allowed outside ipb extents 
+part_est_nsteps                          15        default: 15, number of weighted extents per shellpair distribution,  1 is minimum
+part_est_print_time                      true      default: false, print timings for partition estimate preperation
+
+:Experimental options
+F12_3CENTER_RANK_DECOMP                  false     default: false    !! does nothing at the moment
+
+*end

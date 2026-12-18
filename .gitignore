@@ -15,3 +15,7 @@ data/
 # Local Claude Code configuration
 CLAUDE.local.md
 .claude/
+notes/
+
+# Jupyter
+.ipynb_checkpoints/
